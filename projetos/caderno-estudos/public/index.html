@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderno de Estudos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: caderno de quem estuda sério; direto, sem enfeite, cara de ferramenta usada todo dia.
+   IDEA: um fichário de concurseiro: caneta azul no papel branco, marca-texto amarelo no que importa.
+   PICTURE: a própria ferramenta: o painel de hoje com a contagem até a prova e a fila de revisão.
+   COLOUR and TYPE: tinta azul BIC #1d2fa8 dominante, papel branco, marca-texto #ffe14a de acento; Archivo + Inter.
+   LAYOUT: faixa azul de cabeçalho com busca, abas roláveis, conteúdo até 1240px, colunas que empilham abaixo de 760px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1326);--ink:light-dark(#141a33,#e6e9f6);--mut:light-dark(#5b6280,#9aa2c2);
+--p2:light-dark(#f3f5fb,#161d38);--line:light-dark(#dde2ef,#2a3355);--blue:light-dark(#1d2fa8,#8fa2ff);
+--head:light-dark(#1b2a96,#141d52);--hl:#ffe14a;--hlI:#1a1a10;--red:light-dark(#c62e3a,#ff7b84);--ok:light-dark(#18885a,#5fd39c);
+--card:light-dark(#ffffff,#121935)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800}h3{font-size:19px;font-weight:700}
+.scroll,pre{overflow-x:auto}
+header{background:var(--head);color:#fff;padding:14px max(4vw,16px) 0}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:1240px;margin:auto}
+.logo{font:800 22px Archivo,sans-serif;display:flex;align-items:center;gap:10px;flex:1 1 200px}
+.logo span{background:var(--hl);color:var(--hlI);padding:0 6px;border-radius:3px}
+#q{flex:1 1 260px;max-width:440px;font-size:16px;padding:10px 14px;border-radius:10px;border:0;background:rgba(255,255,255,.14);color:#fff}
+#q::placeholder{color:#c9d0ff}#q:focus{outline:2px solid var(--hl);background:rgba(255,255,255,.22)}
+nav{display:flex;gap:4px;max-width:1240px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#d6dcff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;font-size:15px}
+nav a.on{background:var(--bg);color:var(--ink)}nav a:focus-visible{outline:2px solid var(--hl)}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 60px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.soft{background:var(--p2);border-radius:14px;padding:18px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+button.hl{background:var(--hl);color:var(--hlI);border-color:#e0c22b}
+button.ghost{border-color:transparent;background:transparent}
+button.mini{min-height:36px;padding:0 10px;font-size:14px}
+button.dang{color:var(--red)}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--p2);border:1px solid var(--line);white-space:nowrap}
+.chip.c{border-color:var(--blue);color:var(--blue)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+mark{background:var(--hl);color:var(--hlI);padding:0 2px;border-radius:2px}
+.big{font:800 clamp(44px,7vw,76px)/1 Archivo,sans-serif;white-space:nowrap}
+.hero{background:var(--blue);color:var(--bg);border-radius:18px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+.hero .mut{color:inherit;opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{background:var(--p2);border-radius:12px;padding:14px}.kpi b{display:block;font:800 30px Archivo,sans-serif}
+.list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.item.click{cursor:pointer}.item.click:hover{border-color:var(--blue)}
+.note{border-left:4px solid var(--line);padding:10px 14px;background:var(--p2);border-radius:0 10px 10px 0;display:grid;gap:10px}
+.tx{white-space:pre-wrap}.ic{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--line);padding:1px 5px;border-radius:4px}
+.code{border-radius:10px;overflow:hidden;background:#0f1530;color:#e4e8ff;border:1px solid #232c55}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 2px 12px;background:#18204a;font:600 12px Inter,sans-serif;color:#aab4e8}
+.codebar button{color:#dfe4ff;min-height:32px}
+.code pre{margin:0;padding:12px 14px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4}
+.hljs-keyword,.hljs-built_in,.hljs-type{color:#ff9ac1}.hljs-string,.hljs-regexp{color:#ffe14a}.hljs-number,.hljs-literal{color:#9ee7ff}.hljs-comment{color:#7d87b8;font-style:italic}
+.hljs-title,.hljs-function .hljs-title,.hljs-title.class_,.hljs-title.function_{color:#8fe3a8}.hljs-attr,.hljs-attribute,.hljs-property,.hljs-variable{color:#b9c6ff}.hljs-meta{color:#ffb36b}.hljs-tag,.hljs-name{color:#ff9ac1}
+.mmd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;min-height:60px}.mmd svg{max-width:100%;height:auto}
+.mmd.err{font:13px ui-monospace,monospace;color:var(--red);white-space:pre-wrap}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.imgs img{width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--card)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs div{position:relative}.thumbs img{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.thumbs button{position:absolute;top:2px;right:2px;min-height:28px;padding:0 8px;font-size:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--mut);font-size:14px}.drop.on{border-color:var(--blue);background:var(--p2)}
+.lb{position:fixed;inset:0;background:rgba(5,7,18,.9);display:grid;place-items:center;z-index:11;padding:16px;cursor:zoom-out}.lb img{max-width:100%;max-height:92vh;border-radius:8px;background:#fff}
+#gate{position:fixed;inset:0;z-index:20;background:var(--head);display:grid;place-items:center;padding:16px}
+.gbox{background:var(--bg);color:var(--ink);border-radius:18px;padding:28px;width:min(440px,100%);display:grid;gap:10px}
+.gbox h2{margin-top:8px}.gbox .pri{width:100%;justify-content:center}
+textarea.mono{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.t-resumo{border-color:#1d2fa8}.t-lei{border-color:#7a4bd1}.t-conceito{border-color:#0f8b8d}.t-formula{border-color:#d07a00}.t-macete{border-color:#ffe14a}.t-exemplo{border-color:#2d9b4e}.t-duvida{border-color:#c62e3a}.t-anotacao{border-color:#8a90a8}.t-codigo{border-color:#0f1530}.t-diagrama{border-color:#e0457b}
+.bar{height:10px;border-radius:99px;background:var(--p2);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.bar.w i{background:var(--red)}
+.fc{min-height:220px;display:grid;place-items:center;text-align:center;font-size:20px;padding:26px;border:2px solid var(--blue);border-radius:18px;background:var(--card);cursor:pointer;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;height:auto}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.day .d{font:800 18px Archivo,sans-serif;white-space:nowrap}.day .d small{display:block;font:500 13px Inter;color:var(--mut)}
+@media(max-width:520px){.day{grid-template-columns:minmax(0,1fr);gap:6px}}
+.ov{position:fixed;inset:0;background:rgba(8,10,25,.55);display:grid;place-items:center;padding:14px;z-index:9}
+.ov form{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;width:min(640px,100%);max-height:92vh;overflow:auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:10;font-weight:600}
+.map{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.empty{padding:28px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:14px}
+.banner{background:var(--hl);color:var(--hlI);border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:14px}
+.banner button{background:transparent;color:inherit;border-color:rgba(0,0,0,.3);min-height:36px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}td.n,th.n{text-align:right;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.fc{transition:transform .25s}.fc.flip{transform:rotateX(6deg)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">Caderno de <span>Estudos</span></div>
+    <input id="q" type="search" placeholder="Pesquisar anotações, leis, flashcards, questões…" autocomplete="off">
+  </div>
+  <nav id="nav">
+    <a href="#hoje">Hoje</a><a href="#concursos">Concursos</a><a href="#faculdade">Faculdade</a><a href="#revisar">Revisar</a>
+    <a href="#questoes">Questões</a><a href="#erros">Caderno de erros</a><a href="#cronograma">Cronograma</a><a href="#progresso">Progresso</a>
+  </nav>
+</header>
+<main id="app"><p class="mut">Abrindo o caderno…</p></main>
+<div id="modal"></div>
+<script src="/vendor/simplewebauthn-browser-14.0.0.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const td=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return ymd(d)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fmt=s=>s?pd(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}):'';
+const wd=s=>pd(s).toLocaleDateString('pt-BR',{weekday:'short'});
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+const TYPES={resumo:'Resumo',anotacao:'Anotação',lei:'Lei / artigo',conceito:'Conceito',formula:'Fórmula',macete:'Macete',exemplo:'Exemplo',duvida:'Dúvida',codigo:'Código',diagrama:'Diagrama / UML'};
+const LANGS=[['javascript','JavaScript'],['typescript','TypeScript'],['python','Python'],['java','Java'],['csharp','C#'],['cpp','C / C++'],['go','Go'],['kotlin','Kotlin'],['rust','Rust'],['php','PHP'],['sql','SQL'],['bash','Shell'],['json','JSON'],['yaml','YAML'],['xml','HTML / XML'],['plaintext','Texto / pseudocódigo']];
+const LN=Object.fromEntries(LANGS);
+const MOTIVOS=['Não sabia o conteúdo','Confundi conceitos','Falta de atenção','Interpretação do enunciado','Pegadinha da banca','Esqueci (já tinha estudado)','Tempo / chute'];
+const REV=[1,3,7,15,30,60,120];
+
+const blank=()=>({v:1,ctx:[],topics:[],cards:[],qs:[],errs:[],plan:{perDay:2,days:[1,2,3,4,5,6]},dl:{}});
+
+/* ---------- persistência ---------- */
+let S=null,saveT=null,ai=null,assets=null,ver=0,saving=false,dirty=false,conflict=false,online=false;
+const LS='caderno-estudos',LSV='caderno-estudos-ver',LSD='caderno-estudos-pendente';
+try{S=JSON.parse(localStorage.getItem(LS)||'null');ver=+localStorage.getItem(LSV)||0;dirty=localStorage.getItem(LSD)==='1'}catch(e){}
+if(!S||!Array.isArray(S.topics))S=blank();
+const UI={topic:null,ttab:'notas',cf:{c:'all',f:'all'},qf:'all',qOnly:'todas',qCur:null,qAns:null,card:null,flip:false,rf:'all',ef:'pend',search:''};
+/* ---------- servidor (Vercel + Neon) ---------- */
+async function api(path,opts={}){
+  const hasBody=opts.body!==undefined;
+  const r=await fetch(path,{method:opts.method||(hasBody?'POST':'GET'),headers:hasBody?{'Content-Type':'application/json'}:{},body:hasBody?JSON.stringify(opts.body):undefined,credentials:'same-origin'});
+  let j=null;try{j=await r.json()}catch(_){}
+  if(r.status===401&&!opts.noGate){online=false;showGate()}
+  if(!r.ok){const e=new Error((j&&j.error)||('Erro '+r.status));e.status=r.status;e.body=j;throw e}
+  return j;
+}
+function keepLocal(){try{localStorage.setItem(LS,JSON.stringify(S));localStorage.setItem(LSV,String(ver));localStorage.setItem(LSD,dirty?'1':'0')}catch(e){}}
+function save(){dirty=true;keepLocal();clearTimeout(saveT);saveT=setTimeout(push,900)}
+async function push(force=false){
+  if(!online||saving)return;if(conflict&&!force)return resolveConflict();if(!dirty&&!force)return;
+  saving=true;dirty=false;keepLocal();
+  try{const r=await api('/api/state',{method:'PUT',body:{data:S,baseVersion:ver,force:!!force}});ver=r.version;conflict=false}
+  catch(e){dirty=true;if(e.status===409){conflict=true;resolveConflict()}else if(e.status!==401)toast('Sem conexão com o servidor: ficou salvo neste aparelho e envio depois.')}
+  finally{saving=false;keepLocal();if(dirty&&!conflict&&online){clearTimeout(saveT);saveT=setTimeout(push,5000)}}
+}
+function useRemote(r){S=r.data&&Array.isArray(r.data.topics)?Object.assign(blank(),r.data):blank();ver=r.version;dirty=false;conflict=false;keepLocal();UI.topic=null;render()}
+function resolveConflict(){
+  if($('#modal').innerHTML)return;
+  const f=modal('Seus dados mudaram em outro aparelho',`<p>O caderno foi alterado em outro lugar depois da última vez que este aparelho sincronizou. Qual versão você quer manter?</p><p class="sm mut">A outra versão será substituída. Se estiver em dúvida, use a da nuvem e copie um backup antes (aba Progresso).</p><button type="button" class="hl" id="usecloud">Usar a versão da nuvem</button>`,async()=>{conflict=false;dirty=true;await push(true)},'Manter a deste aparelho');
+  f.querySelector('#usecloud').onclick=async()=>{try{useRemote(await api('/api/state'));$('#modal').innerHTML='';toast('Carreguei a versão da nuvem.')}catch(e){toast(e.message)}};
+}
+async function loadState(){
+  const r=await api('/api/state');
+  if(dirty&&r.version===ver){await push();return}
+  if(dirty&&r.data){conflict=true;resolveConflict();return}
+  if(r.data)useRemote(r);else{ver=0;if(S.topics.length||S.ctx.length)await push(true);render()}
+}
+document.addEventListener('visibilitychange',async()=>{
+  if(document.visibilityState!=='visible'||!online||dirty||saving||conflict)return;
+  try{const r=await api('/api/state?v=1');if(r.version>ver){useRemote(await api('/api/state'));toast('Atualizei com o que você fez em outro aparelho.')}}catch(_){}
+});
+addEventListener('beforeunload',e=>{if(dirty&&online){push();e.preventDefault()}});
+
+/* ---------- login com passkey ---------- */
+const WA=()=>window.SimpleWebAuthnBrowser;
+function passkeyError(e){return e&&e.name==='NotAllowedError'?'Cancelado ou tempo esgotado.':e&&e.name==='InvalidStateError'?'Essa passkey já está cadastrada.':(e&&e.message)||'Algo deu errado.'}
+async function showGate(st){
+  let g=$('#gate');if(!g){g=document.createElement('div');g.id='gate';document.body.append(g)}
+  try{st=st||await api('/api/auth?a=status',{noGate:true})}catch(e){st={hasPasskey:true,err:e.message}}
+  const ok=!!(window.PublicKeyCredential&&WA());
+  g.innerHTML=`<div class="gbox"><div class="logo" style="color:var(--ink)">Caderno de <span>Estudos</span></div>
+   ${!ok?`<p>Este navegador não suporta passkeys. Use um navegador atualizado (Chrome, Safari, Edge ou Firefox) com o 1Password instalado.</p>`
+   :st.hasPasskey?`<h2>Entrar</h2><p class="mut">Use a passkey salva no seu 1Password (ou no aparelho).</p><button class="pri" id="glogin">Entrar com passkey</button>`
+   :`<h2>Primeiro acesso</h2><p class="mut">Crie a passkey que vai proteger o caderno. Quando o navegador perguntar onde salvar, escolha o 1Password.</p>
+     <form id="gsetup"><label for="gtok">Código de configuração</label><input id="gtok" type="password" autocomplete="off" required placeholder="O SETUP_TOKEN que você colocou na Vercel">
+     <label for="gname">Nome desta passkey</label><input id="gname" value="1Password" maxlength="60">
+     <div class="row" style="margin-top:14px"><button class="pri">Criar passkey e entrar</button></div></form>`}
+   <p class="sm" id="gmsg" role="status" style="min-height:1.5em;color:var(--red)">${esc(st.err||'')}</p></div>`;
+  const msg=t=>{$('#gmsg').textContent=t};
+  const b=$('#glogin');if(b)b.onclick=async()=>{b.disabled=true;msg('');
+    try{const o=await api('/api/auth?a=auth-options',{body:{},noGate:true});const resp=await WA().startAuthentication({optionsJSON:o});
+      await api('/api/auth?a=auth-verify',{body:{response:resp},noGate:true});await boot()}catch(e){msg(passkeyError(e))}finally{b.disabled=false}};
+  const f=$('#gsetup');if(f)f.onsubmit=async ev=>{ev.preventDefault();msg('');const tok=$('#gtok').value.trim(),name=$('#gname').value.trim();
+    try{const o=await api('/api/auth?a=reg-options',{body:{setupToken:tok},noGate:true});const resp=await WA().startRegistration({optionsJSON:o});
+      await api('/api/auth?a=reg-verify',{body:{response:resp,setupToken:tok,name},noGate:true});await boot();toast('Passkey criada. Bem-vindo.')}catch(e){msg(passkeyError(e))}};
+}
+async function addPasskey(){
+  modal('Adicionar passkey',`<p class="sm mut">Útil para entrar por outro gerenciador ou aparelho. Se o 1Password já sincroniza entre seus aparelhos, você não precisa de outra.</p><label for="pkn">Nome</label><input id="pkn" name="name" value="Celular" maxlength="60">`,async fd=>{
+    try{const o=await api('/api/auth?a=reg-options',{body:{}});const resp=await WA().startRegistration({optionsJSON:o});
+      await api('/api/auth?a=reg-verify',{body:{response:resp,name:fd.get('name')}});UI.pk=null;toast('Passkey adicionada.')}catch(e){toast(passkeyError(e));return false}
+  },'Criar passkey');
+}
+async function logout(){
+  if(dirty){await push()}
+  if(dirty&&!confirmLeave)return(confirmLeave=true,toast('Ainda há alterações não enviadas. Clique em Sair de novo para sair mesmo assim.'));
+  try{await api('/api/auth?a=logout',{body:{},noGate:true})}catch(_){}
+  online=false;S=blank();ver=0;dirty=false;UI.pk=null;try{localStorage.removeItem(LS);localStorage.removeItem(LSV);localStorage.removeItem(LSD)}catch(_){}
+  $('#app').innerHTML='';showGate();
+}
+let confirmLeave=false;
+const assetsApi={
+  async upload(file){const url=await shrink(file,1600);const data=url.slice(url.indexOf(',')+1);return api('/api/img',{body:{mime:'image/jpeg',data}})},
+  delete(id){return api('/api/img?id='+encodeURIComponent(id),{method:'DELETE'})}
+};
+async function boot(){
+  let st;
+  try{st=await api('/api/auth?a=status',{noGate:true})}
+  catch(e){if(S.topics.length){render();toast('Sem conexão: mostrando o que está salvo neste aparelho.')}else showGate({hasPasskey:true,err:'Não consegui falar com o servidor.'});return}
+  if(!st.loggedIn)return showGate(st);
+  $('#gate')?.remove();online=true;assets=assetsApi;
+  ai=st.ai?{json:p=>api('/api/ai',{body:{prompt:p}}).then(r=>r.data)}:null;
+  render();
+  try{await loadState()}catch(e){if(e.status!==401)toast('Não consegui carregar seus dados: '+e.message)}
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+
+/* ---------- helpers de domínio ---------- */
+const ctxOf=id=>S.ctx.find(c=>c.id===id);
+const topOf=id=>S.topics.find(t=>t.id===id);
+function exams(){
+  const L=[];
+  for(const c of S.ctx){
+    if(c.kind==='c'&&c.date)L.push({date:c.date,title:'Prova · '+c.name,ctx:c.id});
+    if(c.kind==='f')for(const e of c.events||[])if(e.date)L.push({date:e.date,title:e.title+' · '+c.name,ctx:c.id});
+  }
+  return L.filter(e=>e.date>=td()).sort((a,b)=>a.date<b.date?-1:1);
+}
+function nextExam(t){const ids=t.links.map(l=>l.c);return exams().find(e=>ids.includes(e.ctx))}
+function stats(t){
+  const qs=S.qs.filter(q=>q.topicId===t.id);let ok=0,n=0;
+  for(const q of qs)for(const r of q.tries){n++;if(r.ok)ok++}
+  const cards=S.cards.filter(c=>c.topicId===t.id);
+  const lapses=cards.reduce((a,c)=>a+(c.lapses||0),0);
+  const errs=S.errs.filter(e=>e.topicId===t.id&&!e.done).length;
+  const overdue=t.due&&t.due<td();
+  let w=(n?(1-ok/n)*50:15)+errs*10+lapses*5+(t.studied?0:25)+(overdue?10:0);
+  const why=[];if(!t.studied)why.push('ainda não estudado');if(n&&ok/n<.7)why.push(`${pct(ok,n)}% de acerto`);if(errs)why.push(`${errs} erro${errs>1?'s':''} pendente${errs>1?'s':''}`);if(lapses)why.push(`${lapses} esquecimento${lapses>1?'s':''} em flashcards`);if(overdue)why.push('revisão atrasada');if(!n&&t.studied)why.push('sem questões resolvidas');
+  return {ok,n,acc:n?ok/n:null,lapses,errs,w:Math.round(Math.min(100,w)),why,cards:cards.length,qs:qs.length};
+}
+function linkChips(t){return t.links.map(l=>{const c=ctxOf(l.c);return c?`<span class="chip${c.kind==='c'?' c':''}">${esc(c.name)}${l.m?' · '+esc(l.m):''}</span>`:''}).join('')}
+function markStudied(t){t.studied=td();t.stage=0;t.due=addD(td(),REV[0]);logDone(t.id)}
+function reviewTopic(t,g){ // g: 2 bem,1 difícil,0 esqueci
+  if(g===0)t.stage=0;else if(g===2)t.stage=Math.min(REV.length-1,(t.stage||0)+1);
+  t.due=addD(td(),g===1?Math.max(1,Math.round(REV[t.stage]/2)):REV[t.stage]);logDone(t.id);
+}
+function logDone(id){const k=td();S.dl[k]=S.dl[k]||[];if(!S.dl[k].includes(id))S.dl[k].push(id)}
+function gradeCard(c,q){
+  if(q<3){c.reps=0;c.int=1;c.lapses=(c.lapses||0)+1}
+  else{c.reps=(c.reps||0)+1;c.int=c.reps===1?1:c.reps===2?3:Math.round((c.int||1)*(c.ef||2.5))*(q===5?1.3:1);c.int=Math.round(c.int)}
+  c.ef=Math.max(1.3,(c.ef||2.5)+0.1-(5-q)*(0.08+(5-q)*0.02));c.due=addD(td(),c.int);
+}
+const dueTopics=()=>S.topics.filter(t=>t.due&&t.due<=td());
+const dueCards=()=>S.cards.filter(c=>!c.due||c.due<=td());
+function inCtx(t,f){return f==='all'||t.links.some(l=>l.c===f)}
+
+/* ---------- views ---------- */
+const V={};
+function banner(){return S.demo?`<div class="banner row sp"><span>Você está vendo um caderno de exemplo para explorar o app.</span><button class="mini" data-a="cleardemo">Apagar exemplo e começar do zero</button></div>`:''}
+const ctxOpts=val=>[['c','Concursos'],['f','Faculdade']].map(([k,l])=>{const cs=S.ctx.filter(c=>c.kind===k);return cs.length?`<optgroup label="${l}">${cs.map(c=>`<option value="${c.id}"${val===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`:''}).join('');
+function ctxSelect(name,val){return `<select data-c="${name}"><option value="all">Tudo (concursos e faculdade)</option>${ctxOpts(val)}</select>`}
+
+V.hoje=()=>{
+  const ex=exams()[0],dt=dueTopics(),dc=dueCards(),pend=S.errs.filter(e=>!e.done).length;
+  const weak=S.topics.map(t=>({t,s:stats(t)})).sort((a,b)=>b.s.w-a.s.w).slice(0,4);
+  const plan=buildPlan(1)[0];
+  return banner()+`<div class="two">
+  <div class="hero">
+    ${ex?`<div class="mut">Próxima prova</div><div class="row sp" style="align-items:flex-end"><h2>${esc(ex.title)}</h2><div><div class="big">${diff(td(),ex.date)}</div><div class="mut">dias · ${fmt(ex.date)}</div></div></div>`
+      :`<h2>Nenhuma prova marcada</h2><p class="mut">Cadastre um concurso ou disciplina com data de prova para montar o cronograma.</p>`}
+    <div class="kpis" style="color:var(--ink)">
+      <div class="kpi"><b>${dt.length}</b>assuntos para revisar</div>
+      <div class="kpi"><b>${dc.length}</b>flashcards na fila</div>
+      <div class="kpi"><b>${pend}</b>erros para reestudar</div>
+    </div>
+    <div class="row"><button class="hl" data-go="revisar">Começar revisão</button><button data-go="questoes">Resolver questões</button></div>
+  </div>
+  <div class="box"><h3>Plano de hoje</h3>
+    ${plan&&plan.tasks.length?`<div class="list" style="margin-top:12px">${plan.tasks.map(taskHtml).join('')}</div>`:`<p class="mut">${plan&&plan.off?'Hoje é folga no seu cronograma.':'Nada planejado. Cadastre assuntos ligados a uma prova.'}</p>`}
+  </div></div>
+  <div class="grid" style="margin-top:22px">
+    <div class="box"><h3>Revisões de hoje</h3><div class="list" style="margin-top:12px">${dt.length?dt.map(t=>`<div class="item click" data-a="open" data-id="${t.id}"><b>${esc(t.title)}</b><div class="sm mut">${t.due<td()?'Atrasada desde '+fmt(t.due):'Vence hoje'} · ${REV[t.stage]} dias de intervalo</div></div>`).join(''):'<p class="mut">Tudo em dia.</p>'}</div></div>
+    <div class="box"><h3>Pontos fracos</h3><div class="list" style="margin-top:12px">${weak.map(({t,s})=>`<div class="item click" data-a="open" data-id="${t.id}"><div class="row sp"><b>${esc(t.title)}</b><span class="sm">${s.w}</span></div><div class="bar w" style="margin:6px 0"><i style="width:${s.w}%"></i></div><div class="sm mut">${esc(s.why.join(', ')||'sem sinais de dificuldade')}</div></div>`).join('')||'<p class="mut">Sem assuntos ainda.</p>'}</div></div>
+  </div>`;
+};
+
+const KN={c:{one:'concurso',title:'Concursos',add:'+ Concurso',other:'na faculdade'},f:{one:'disciplina',title:'Faculdade',add:'+ Disciplina',other:'em concurso'}};
+const areaOf=t=>{const c=t&&t.links.map(l=>ctxOf(l.c)).find(Boolean);return c&&c.kind==='f'?'faculdade':'concursos'};
+function estudos(k){
+  if(UI.topic&&topOf(UI.topic))return topicView(topOf(UI.topic));
+  const cs=S.ctx.filter(c=>c.kind===k),ids=cs.map(c=>c.id);
+  let f=UI.cf[k];if(f!=='all'&&f!=='comum'&&!ids.includes(f))f=UI.cf[k]='all';
+  const c=ctxOf(f),K=KN[k];
+  const mine=S.topics.filter(t=>t.links.some(l=>ids.includes(l.c)));
+  const shared=mine.filter(t=>new Set(t.links.map(l=>l.c)).size>1);
+  const groups={};
+  if(f==='comum')groups['']=shared;
+  else if(f==='all'){for(const x of cs)groups[x.name]=mine.filter(t=>t.links.some(l=>l.c===x.id))}
+  else{for(const t of mine)for(const l of t.links.filter(l=>l.c===f)){const g=k==='c'?(l.m||'Sem matéria definida'):'';(groups[g]=groups[g]||[]).push(t)}
+    if(k==='c')for(const m of c.materias||[])groups[m]=groups[m]||[];if(k==='f')groups['']=groups['']||[]}
+  const intro=k==='c'?'Cada concurso tem banca, data da prova e as matérias do edital. Os assuntos ficam dentro das matérias.':'Cada disciplina tem semestre, professor e as datas de provas e trabalhos. Os assuntos ficam direto dentro dela.';
+  return banner()+`<div class="row sp"><h2>${K.title}</h2><div class="row"><button data-a="newctx" data-k="${k}">${K.add}</button>${cs.length?`<button class="pri" data-a="newtopic">+ Assunto</button>`:''}</div></div>
+  <p class="mut" style="margin:6px 0 0">${intro}</p>
+  ${cs.length?`<div class="chips" style="margin:16px 0">
+    <button class="mini${f==='all'?' pri':''}" data-a="ctxf" data-id="all">Visão geral</button>
+    ${cs.map(x=>`<button class="mini${f===x.id?' pri':''}" data-a="ctxf" data-id="${x.id}">${esc(x.name)}</button>`).join('')}
+    ${shared.length?`<button class="mini${f==='comum'?' pri':''}" data-a="ctxf" data-id="comum">Assuntos em comum (${shared.length})</button>`:''}
+  </div>`:`<div class="empty" style="margin-top:20px">Nenhum${k==='f'?'a':''} ${K.one} cadastrad${k==='f'?'a':'o'}. Comece por “${K.add}”.</div>`}
+  ${f==='all'&&cs.length?`<div class="grid">${cs.map(x=>ctxSummary(x,mine)).join('')}</div>`:''}
+  ${c?ctxCard(c):''}
+  ${f==='comum'?`<p class="mut">Assuntos que aparecem em mais de um lugar (outro ${K.one} ou ${K.other}). Estudou uma vez, conta para todos.</p>`:''}
+  ${cs.length?Object.entries(groups).map(([m,ts])=>`<div style="margin-top:26px">${m?`<h3 style="margin-bottom:10px">${esc(m)} <span class="mut sm">${ts.length} assunto${ts.length===1?'':'s'}</span></h3>`:''}
+    <div class="grid">${ts.map(t=>topicCard(t,k)).join('')||`<div class="empty">Nenhum assunto aqui ainda. Use “+ Assunto”.</div>`}</div></div>`).join(''):''}`;
+}
+V.concursos=()=>estudos('c');V.faculdade=()=>estudos('f');
+function ctxSummary(c,mine){
+  const ts=mine.filter(t=>t.links.some(l=>l.c===c.id)),st=ts.filter(t=>t.studied).length;
+  const nx=c.kind==='c'?(c.date&&c.date>=td()?{date:c.date,title:'Prova'}:null):(c.events||[]).filter(e=>e.date>=td()).sort((a,b)=>a.date<b.date?-1:1)[0];
+  return `<div class="item click" data-a="ctxf" data-id="${c.id}"><div class="row sp"><b>${esc(c.name)}</b>${nx?`<span class="chip c">${esc(nx.title)} em ${diff(td(),nx.date)}d</span>`:''}</div>
+  <div class="sm mut" style="margin:4px 0 8px">${c.kind==='c'?`Banca ${esc(c.banca||'não informada')} · ${(c.materias||[]).length} matérias`:`${esc(c.semestre||'')}${c.prof?' · '+esc(c.prof):''}`}</div>
+  <div class="bar"><i style="width:${pct(st,ts.length)}%"></i></div><div class="sm mut" style="margin-top:4px">${st}/${ts.length} assuntos estudados</div></div>`;
+}
+function ctxCard(c){
+  const d=c.kind==='c'&&c.date?diff(td(),c.date):null;
+  return `<div class="soft"><div class="row sp"><div><h3>${esc(c.name)}</h3><div class="sm mut" style="margin-top:4px">${c.kind==='c'
+    ?`Banca ${esc(c.banca||'não informada')}${c.cargo?' · '+esc(c.cargo):''}${c.date?' · prova em '+fmt(c.date)+(d>=0?` (faltam ${d} dias)`:' (já passou)'):''}`
+    :`${esc(c.semestre||'')}${c.prof?' · '+esc(c.prof):''}`}</div></div>
+    <div class="row"><button class="mini" data-a="editctx" data-id="${c.id}">Editar</button><button class="mini dang" data-a="delctx" data-id="${c.id}">Excluir</button></div></div>
+    ${c.kind==='c'&&c.edital?`<p class="sm" style="white-space:pre-wrap;margin:10px 0 0">${esc(c.edital)}</p>`:''}
+    ${c.kind==='f'&&(c.events||[]).length?`<div class="chips" style="margin-top:10px">${c.events.slice().sort((a,b)=>a.date<b.date?-1:1).map(e=>`<span class="chip">${fmt(e.date)} · ${esc(e.title)}</span>`).join('')}</div>`:''}</div>`;
+}
+function topicCard(t,k){const s=stats(t);const kinds=t.links.map(l=>ctxOf(l.c)?.kind);const same=kinds.filter(x=>x===k).length,cross=kinds.some(x=>x&&x!==k);
+  return `<div class="item click" data-a="open" data-id="${t.id}"><div class="row sp"><b>${esc(t.title)}</b><span class="chips">${same>1?`<span class="chip c">em ${same} ${k==='c'?'concursos':'disciplinas'}</span>`:''}${cross?`<span class="chip">também ${KN[k].other}</span>`:''}</span></div>
+  <div class="sm mut" style="margin:4px 0 8px">${t.notes.length} anotações · ${s.cards} flashcards · ${s.qs} questões${s.n?` · ${pct(s.ok,s.n)}% acerto`:''}</div>
+  <div class="sm">${t.studied?(t.due?`Próxima revisão ${t.due<=td()?'<mark>hoje</mark>':fmt(t.due)}`:'Estudado'):'<span class="mut">Não estudado</span>'}</div></div>`}
+
+const safeLang=l=>{l=String(l||'').toLowerCase();l=({'c#':'csharp',cs:'csharp','c++':'cpp',c:'cpp',js:'javascript',ts:'typescript',py:'python',sh:'bash',shell:'bash',html:'xml',kt:'kotlin',yml:'yaml'})[l]||l;return /^[a-z0-9]+$/.test(l)?l:'plaintext'};
+const codeBlock=(code,lang)=>{const l=safeLang(lang);return `<div class="code"><div class="codebar"><span>${esc(LN[l]||l)}</span><button type="button" class="mini ghost" data-a="copycode">Copiar</button></div><pre><code class="language-${l}">${esc(code)}</code></pre></div>`};
+const mmdBlock=src=>`<div class="mmd" data-src="${esc(src)}"><span class="sm mut">Desenhando diagrama…</span></div>`;
+const inlineTx=s=>s.trim()?`<div class="tx">${esc(s.replace(/^\n+|\n+$/g,'')).replace(/`([^`\n]+)`/g,'<code class="ic">$1</code>')}</div>`:'';
+function rich(text){let out='',last=0;const re=/```([\w+#-]*)[ \t]*\n([\s\S]*?)```/g;let m;
+  while((m=re.exec(text))){out+=inlineTx(text.slice(last,m.index));out+=m[1].toLowerCase()==='mermaid'?mmdBlock(m[2]):codeBlock(m[2].replace(/\n$/,''),m[1]);last=re.lastIndex}
+  return out+inlineTx(text.slice(last))}
+const imgSrc=i=>{const u=String(i&&i.url||'');return /^(\/api\/img\?id=[A-Za-z0-9_-]+$|data:image\/(png|jpeg|gif|webp);)/.test(u)?u:''};
+const imgsHtml=imgs=>imgs&&imgs.length?`<div class="imgs">${imgs.map(i=>`<img src="${esc(imgSrc(i))}" alt="${esc(i.name||'Imagem da anotação')}" data-a="zoom" loading="lazy">`).join('')}</div>`:'';
+function noteBody(n){return (n.type==='codigo'?(n.text?codeBlock(n.text,n.lang):''):n.type==='diagrama'?(n.text?mmdBlock(n.text):''):rich(n.text||''))+imgsHtml(n.imgs)}
+const MMD_TPL={
+ 'Classe (UML)':'classDiagram\n  class Pedido {\n    +int id\n    +Date data\n    +total() float\n  }\n  class Cliente {\n    +String nome\n  }\n  class ItemPedido {\n    +int qtd\n  }\n  Cliente "1" --> "*" Pedido : faz\n  Pedido *-- "1..*" ItemPedido',
+ 'Sequência':'sequenceDiagram\n  actor U as Usuário\n  participant F as Front-end\n  participant A as API\n  participant D as Banco\n  U->>F: clica em Comprar\n  F->>A: POST /pedidos\n  A->>D: INSERT pedido\n  D-->>A: ok\n  A-->>F: 201 Created\n  F-->>U: Pedido confirmado',
+ 'Entidade-relacionamento':'erDiagram\n  CLIENTE ||--o{ PEDIDO : faz\n  PEDIDO ||--|{ ITEM : contem\n  PRODUTO ||--o{ ITEM : aparece_em\n  CLIENTE {\n    int id PK\n    string nome\n  }\n  PEDIDO {\n    int id PK\n    int cliente_id FK\n  }',
+ 'Fluxograma':'flowchart TD\n  A[Início] --> B{Usuário logado?}\n  B -- Sim --> C[Mostrar painel]\n  B -- Não --> D[Tela de login]\n  D --> B',
+ 'Grafo':'graph LR\n  A((A)) -- 4 --- B((B))\n  A -- 2 --- C((C))\n  B -- 5 --- D((D))\n  C -- 8 --- D\n  C -- 10 --- E((E))\n  D -- 2 --- E',
+ 'Estados':'stateDiagram-v2\n  [*] --> Rascunho\n  Rascunho --> EmRevisao : enviar\n  EmRevisao --> Aprovado : aprovar\n  EmRevisao --> Rascunho : pedir ajustes\n  Aprovado --> [*]',
+ 'Casos de uso / arquitetura':'flowchart LR\n  user([Cliente]) --> web[App Web]\n  web --> api[API REST]\n  api --> db[(PostgreSQL)]\n  api --> fila[[Fila de mensagens]]\n  fila --> worker[Worker de e-mail]'};
+function topicView(t){
+  const s=stats(t),tab=UI.ttab;
+  const tabs=[['notas','Anotações',t.notes.length],['cards','Flashcards',s.cards],['qs','Questões',s.qs],['mapa','Mapa mental',''],['erros','Erros',S.errs.filter(e=>e.topicId===t.id).length]];
+  let body='';
+  if(tab==='notas'){
+    body=`<div class="row"><button class="pri" data-a="newnote">+ Anotação</button><span class="sm mut">Texto, código, diagramas UML e imagens. Use \`\`\` para blocos de código e \`assim\` para código no meio do texto.</span></div>
+    <div class="list" style="margin-top:14px">${t.notes.length?Object.keys(TYPES).map(k=>{const ns=t.notes.filter(n=>n.type===k);return ns.length?`<h3 style="margin-top:10px">${TYPES[k]}</h3>`+ns.map(n=>`<div class="note t-${k}">${noteBody(n)}${n.src?`<div class="sm mut">Fonte: ${esc(n.src)}</div>`:''}<div class="row"><button class="mini ghost" data-a="editnote" data-id="${n.id}">Editar</button><button class="mini ghost dang" data-a="delnote" data-id="${n.id}">Excluir</button></div></div>`).join(''):''}).join(''):'<div class="empty">Sem anotações ainda.</div>'}</div>`;
+  }else if(tab==='cards'){
+    const cs=S.cards.filter(c=>c.topicId===t.id);
+    body=`<div class="row"><button class="pri" data-a="newcard">+ Flashcard</button>${ai?`<button class="hl" data-a="aicards">Gerar com IA a partir das anotações</button>`:''}</div>
+    <div class="list" style="margin-top:14px">${cs.map(c=>`<div class="item"><b>${esc(c.front)}</b><div style="white-space:pre-wrap">${esc(c.back)}</div><div class="row sp sm mut"><span>Próxima: ${fmt(c.due||td())} · ${c.lapses||0} esquecimentos</span><span><button class="mini ghost" data-a="editcard" data-id="${c.id}">Editar</button><button class="mini ghost dang" data-a="delcard" data-id="${c.id}">Excluir</button></span></div></div>`).join('')||'<div class="empty">Nenhum flashcard.</div>'}</div>`;
+  }else if(tab==='qs'){
+    const qs=S.qs.filter(q=>q.topicId===t.id);
+    body=`<div class="row"><button class="pri" data-a="newq">+ Questão</button>${ai?`<button class="hl" data-a="aiqs">Gerar no estilo da banca/professor</button>`:''}<button data-a="practopic">Resolver as deste assunto</button></div>
+    <div class="list" style="margin-top:14px">${qs.map(q=>{const ok=q.tries.filter(r=>r.ok).length;return `<div class="item"><span class="chip">${esc(q.style||'Sem estilo')}</span><p style="margin:8px 0">${esc(q.stem)}</p><div class="row sp sm mut"><span>Gabarito: ${esc(q.opts.length===2?q.opts[q.ans]:'ABCDE'[q.ans])} · ${q.tries.length?`${ok}/${q.tries.length} acertos`:'nunca resolvida'}</span><span><button class="mini ghost" data-a="editq" data-id="${q.id}">Editar</button><button class="mini ghost dang" data-a="delq" data-id="${q.id}">Excluir</button></span></div></div>`}).join('')||'<div class="empty">Nenhuma questão.</div>'}</div>`;
+  }else if(tab==='mapa'){
+    const out=t.mapa||autoMap(t);
+    body=`<p class="sm mut">Escreva um item por linha; use dois espaços de recuo para criar ramos. ${t.mapa?'':'Sem mapa salvo: abaixo vai um gerado das suas anotações.'}</p>
+    <div class="map" id="mapbox">${mapSvg(t.title,out)}</div>
+    <label for="mapt">Estrutura do mapa</label><textarea id="mapt" style="min-height:180px;font-family:ui-monospace,monospace">${esc(out)}</textarea>
+    <div class="row" style="margin-top:10px"><button class="pri" data-a="savemap">Salvar mapa</button>${ai?`<button class="hl" data-a="aimap">Gerar com IA</button>`:''}<button data-a="automap">Refazer das anotações</button></div>`;
+  }else{
+    const es=S.errs.filter(e=>e.topicId===t.id);
+    body=`<div class="row"><button class="pri" data-a="newerr">+ Registrar erro</button></div><div class="list" style="margin-top:14px">${es.map(errHtml).join('')||'<div class="empty">Nenhum erro registrado neste assunto.</div>'}</div>`;
+  }
+  const ne=nextExam(t);
+  return `<button class="ghost" data-a="back">← Voltar</button>
+  <div class="row sp" style="margin:8px 0 10px"><h2>${esc(t.title)}</h2><div class="row"><button class="mini" data-a="edittopic">Editar / vincular</button><button class="mini dang" data-a="deltopic">Excluir</button></div></div>
+  <div class="chips">${linkChips(t)}</div>
+  <div class="soft row sp" style="margin-top:14px"><div><b>${t.studied?`Estudado em ${fmt(t.studied)} · próxima revisão ${fmt(t.due)}`:'Ainda não estudado'}</b><div class="sm mut">${ne?`Cai em: ${esc(ne.title)}, em ${diff(td(),ne.date)} dias · `:''}Prioridade ${s.w}/100${s.why.length?' ('+esc(s.why.join(', '))+')':''}</div></div>
+  <div class="row">${!t.studied?`<button class="pri" data-a="studied">Marquei como estudado</button>`:t.due<=td()?`<button data-a="rev" data-g="0">Esqueci</button><button data-a="rev" data-g="1">Lembrei com dificuldade</button><button class="pri" data-a="rev" data-g="2">Lembrei bem</button>`:`<button class="mini" data-a="studied">Reestudei hoje</button>`}</div></div>
+  <div class="tabs">${tabs.map(([k,l,n])=>`<button class="mini${tab===k?' on':''}" data-a="ttab" data-id="${k}">${l}${n!==''?` (${n})`:''}</button>`).join('')}</div>${body}`;
+}
+function autoMap(t){return Object.keys(TYPES).filter(k=>t.notes.some(n=>n.type===k)).map(k=>TYPES[k]+'\n'+t.notes.filter(n=>n.type===k).map(n=>'  '+n.text.split(/[:;\n]|\.\s(?=[A-ZÁÉÍÓÚ])/)[0].slice(0,60)).join('\n')).join('\n')}
+function mapSvg(root,txt){
+  const nodes=[{t:root,d:0,kids:[]}],stack=[nodes[0]];
+  for(const raw of txt.split('\n')){if(!raw.trim())continue;const d=Math.floor(raw.match(/^\s*/)[0].replace(/\t/g,'  ').length/2)+1;
+    const n={t:raw.trim().replace(/^[-*•]\s*/,''),d,kids:[]};while(stack.length>d)stack.pop();(stack[stack.length-1]||nodes[0]).kids.push(n);stack.push(n);nodes.push(n)}
+  let y=0;const W=210,H=34;
+  const lay=n=>{if(!n.kids.length){n.y=y;y+=H}else{n.kids.forEach(lay);n.y=(n.kids[0].y+n.kids[n.kids.length-1].y)/2}};lay(nodes[0]);
+  const maxD=Math.max(...nodes.map(n=>n.d));const w=(maxD+1)*W+20,h=Math.max(y,H)+20;
+  const col=['#1d2fa8','#0f8b8d','#7a4bd1','#d07a00','#2d9b4e'];let s='';
+  const cut=t=>t.length>28?t.slice(0,27)+'…':t;
+  const draw=(n,ci)=>{const x=10+n.d*W,yy=n.y+10+H/2;
+    for(const [i,k] of n.kids.entries()){const c=n.d===0?i%col.length:ci,kx=10+k.d*W,ky=k.y+10+H/2;
+      s+=`<path d="M${x+(n.d?180:190)} ${yy} C ${x+200} ${yy}, ${kx-20} ${ky}, ${kx} ${ky}" fill="none" stroke="${col[c]}" stroke-width="2"/>`;draw(k,c)}
+    s+=n.d===0?`<rect x="${x}" y="${yy-16}" width="190" height="32" rx="16" fill="#1d2fa8"/><text x="${x+95}" y="${yy+5}" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">${esc(cut(n.t))}</text>`
+      :`<rect x="${x}" y="${yy-13}" width="180" height="26" rx="8" fill="none" stroke="${col[ci]}" stroke-width="1.5"/><text x="${x+8}" y="${yy+4}" fill="currentColor" font-size="12.5"><title>${esc(n.t)}</title>${esc(cut(n.t))}</text>`};
+  draw(nodes[0],0);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;font-family:Inter,sans-serif;color:var(--ink)">${s}</svg>`;
+}
+
+V.revisar=()=>{
+  const f=UI.rf,dt=dueTopics().filter(t=>inCtx(t,f)),dc=dueCards().filter(c=>{const t=topOf(c.topicId);return t&&inCtx(t,f)});
+  if(!UI.card||!dc.find(c=>c.id===UI.card)){UI.card=dc[0]?.id||null;UI.flip=false}
+  const c=S.cards.find(x=>x.id===UI.card),t=c&&topOf(c.topicId);
+  return `<div class="row sp"><h2>Revisão espaçada</h2><div style="width:min(360px,100%)">${ctxSelect('rf',f)}</div></div>
+  <div class="two" style="margin-top:18px">
+   <div><h3>Flashcards <span class="mut sm">${dc.length} na fila</span></h3><div style="margin-top:12px">
+    ${c?`<div class="sm mut" style="margin-bottom:8px">${esc(t.title)}</div><div class="fc${UI.flip?' flip':''}" data-a="flip" tabindex="0" role="button">${esc(UI.flip?c.back:c.front)}</div>
+      <div class="row" style="margin-top:12px">${UI.flip?`<button data-a="grade" data-g="0">Errei · 1 dia</button><button data-a="grade" data-g="3">Difícil</button><button class="pri" data-a="grade" data-g="4">Bom</button><button data-a="grade" data-g="5">Fácil</button>`:`<button class="pri" data-a="flip">Mostrar resposta</button><span class="sm mut">ou toque no cartão</span>`}</div>`
+      :`<div class="empty">Nenhum flashcard pendente. Volte amanhã ou crie mais dentro de um assunto.</div>`}</div></div>
+   <div><h3>Assuntos para revisar <span class="mut sm">${dt.length}</span></h3><p class="sm mut">Intervalos de 1, 3, 7, 15, 30, 60 e 120 dias. Releia o resumo, teste a memória e diga como foi.</p>
+    <div class="list">${dt.map(t=>`<div class="item"><b class="click" data-a="open" data-id="${t.id}" style="cursor:pointer">${esc(t.title)}</b><div class="sm mut">${t.due<td()?`Atrasada ${diff(t.due,td())} dia(s)`:'Hoje'}</div><div class="row" style="margin-top:8px"><button class="mini" data-a="rev" data-id="${t.id}" data-g="0">Esqueci</button><button class="mini" data-a="rev" data-id="${t.id}" data-g="1">Difícil</button><button class="mini pri" data-a="rev" data-id="${t.id}" data-g="2">Bem</button></div></div>`).join('')||'<div class="empty">Nada para hoje.</div>'}</div></div>
+  </div>`;
+};
+
+function qPool(){
+  return S.qs.filter(q=>{const t=topOf(q.topicId);if(!t)return false;
+    if(UI.qf!=='all'&&!(UI.qf.startsWith('t:')?q.topicId===UI.qf.slice(2):inCtx(t,UI.qf)))return false;
+    if(UI.qOnly==='erradas')return q.tries.length&&!q.tries[q.tries.length-1].ok;
+    if(UI.qOnly==='novas')return !q.tries.length;return true});
+}
+V.questoes=()=>{
+  const pool=qPool();
+  if(!UI.qCur||!pool.find(q=>q.id===UI.qCur)){UI.qCur=pool.length?pool[Math.floor(Math.random()*pool.length)].id:null;UI.qAns=null}
+  const q=S.qs.find(x=>x.id===UI.qCur),t=q&&topOf(q.topicId),L='ABCDE';
+  const all=S.qs.flatMap(q=>q.tries),ok=all.filter(r=>r.ok).length;
+  return `<div class="row sp"><h2>Questões de revisão</h2><span class="mut">${all.length?`${pct(ok,all.length)}% de acerto em ${all.length} respostas`:''}</span></div>
+  <div class="row" style="margin:16px 0"><div style="flex:2 1 260px"><select data-c="qf"><option value="all">Todas as questões</option>${ctxOpts(UI.qf)}<optgroup label="Assunto específico">${S.topics.map(t=>`<option value="t:${t.id}"${UI.qf==='t:'+t.id?' selected':''}>${esc(t.title)}</option>`).join('')}</optgroup></select></div>
+  <div style="flex:1 1 180px"><select data-c="qOnly">${[['todas','Todas'],['erradas','Só as que errei por último'],['novas','Só as nunca resolvidas']].map(([v,l])=>`<option value="${v}"${UI.qOnly===v?' selected':''}>${l}</option>`).join('')}</select></div>
+  <span class="sm mut">${pool.length} no filtro</span></div>
+  ${q?`<div class="box"><div class="row sp"><span class="chip c">${esc(q.style||'Sem estilo')}</span><span class="sm mut click" data-a="open" data-id="${t.id}" style="cursor:pointer">${esc(t.title)}</span></div>
+    <p style="font-size:18px;margin:14px 0">${esc(q.stem)}</p>
+    ${q.opts.map((o,i)=>`<button class="opt${UI.qAns!==null?(i===q.ans?' ok':i===UI.qAns?' no':''):''}" data-a="answer" data-i="${i}"${UI.qAns!==null?' disabled':''}>${q.opts.length>2?`<b>${L[i]})</b> `:''}${esc(o)}</button>`).join('')}
+    ${UI.qAns!==null?`<div class="soft" style="margin-top:12px"><b style="color:${UI.qAns===q.ans?'var(--ok)':'var(--red)'}">${UI.qAns===q.ans?'Acertou.':'Errou.'}</b> ${esc(q.expl||'')}
+      ${UI.qAns!==q.ans?`<form id="errf" style="margin-top:10px"><label for="em">Por que errou?</label><select id="em" name="motivo">${MOTIVOS.map(m=>`<option>${m}</option>`).join('')}</select><label for="el">O que levar desta questão</label><input id="el" name="learn" placeholder="Ex.: revogação tem efeito ex nunc"><div class="row" style="margin-top:10px"><button class="pri">Salvar no caderno de erros</button></div></form>`:''}
+      </div><div class="row" style="margin-top:12px"><button class="pri" data-a="nextq">Próxima questão</button></div>`:''}
+  </div>`:`<div class="empty">Nenhuma questão neste filtro. Crie ou gere questões dentro de um assunto.</div>`}`;
+};
+
+function errHtml(e){const t=topOf(e.topicId);return `<div class="item"${e.done?' style="opacity:.6"':''}><div class="row sp"><span class="chip">${esc(e.motivo)}</span><span class="sm mut">${fmt(e.at)}</span></div>
+  <p style="margin:8px 0 4px">${esc(e.desc)}</p>${e.learn?`<div class="sm"><mark>Lição:</mark> ${esc(e.learn)}</div>`:''}
+  <div class="row sp sm mut" style="margin-top:6px"><span>${t?esc(t.title):''}</span><span><button class="mini ghost" data-a="errdone" data-id="${e.id}">${e.done?'Reabrir':'Já domino'}</button><button class="mini ghost dang" data-a="delerr" data-id="${e.id}">Excluir</button></span></div></div>`}
+V.erros=()=>{
+  const by={};for(const e of S.errs)by[e.motivo]=(by[e.motivo]||0)+1;const mx=Math.max(1,...Object.values(by));
+  const L=S.errs.filter(e=>UI.ef==='all'||(UI.ef==='pend'?!e.done:e.motivo===UI.ef)).sort((a,b)=>a.at<b.at?1:-1);
+  return `<div class="row sp"><h2>Caderno de erros</h2><button class="pri" data-a="newerr">+ Registrar erro</button></div>
+  <div class="two" style="margin-top:18px"><div><div style="margin-bottom:12px"><select data-c="ef"><option value="pend"${UI.ef==='pend'?' selected':''}>Pendentes</option><option value="all"${UI.ef==='all'?' selected':''}>Todos</option>${MOTIVOS.map(m=>`<option${UI.ef===m?' selected':''}>${m}</option>`).join('')}</select></div>
+    <div class="list">${L.map(errHtml).join('')||'<div class="empty">Nenhum erro aqui. Ou você é bom, ou não está registrando.</div>'}</div></div>
+  <div class="box"><h3>Por que você erra</h3><div style="margin-top:12px;display:grid;gap:10px">${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([m,n])=>`<div><div class="row sp sm"><span>${esc(m)}</span><b>${n}</b></div><div class="bar w"><i style="width:${n*100/mx}%"></i></div></div>`).join('')||'<p class="mut">Sem dados.</p>'}</div>
+  <p class="sm mut" style="margin-top:14px">Muito “falta de atenção” e “interpretação” pede treino de questões, não mais teoria. “Não sabia” e “confundi” pede voltar ao resumo.</p></div></div>`;
+};
+
+function buildPlan(days){
+  const ex=exams(),out=[],used=new Set(),DOW=S.plan.days;
+  const items=S.topics.map(t=>({t,ex:nextExam(t),s:stats(t)})).filter(x=>x.ex);
+  for(let i=0;i<days;i++){
+    const d=td(i),dow=pd(d).getDay(),day={d,tasks:[],off:!DOW.includes(dow)};
+    const exHere=ex.filter(e=>e.date===d);day.exams=exHere;
+    if(!day.off){
+      const close=ex.filter(e=>diff(d,e.date)>=1&&diff(d,e.date)<=2);
+      for(const e of close)day.tasks.push({kind:'geral',label:'Revisão geral e questões',sub:e.title});
+      const done=i===0?(S.dl[td()]||[]):[];
+      const cand=items.filter(x=>x.ex.date>d&&!used.has(x.t.id)&&!close.some(e=>e.ctx===x.ex.ctx)).map(x=>({...x,p:x.s.w+120/Math.max(1,diff(d,x.ex.date))})).sort((a,b)=>b.p-a.p);
+      for(const x of cand.slice(0,Math.max(0,S.plan.perDay-day.tasks.length))){used.add(x.t.id);
+        day.tasks.push({kind:'t',id:x.t.id,done:done.includes(x.t.id),label:(!x.t.studied?'Estudar':x.s.w>40?'Reforçar':'Revisar e fazer questões')+': '+x.t.title,sub:x.ex.title+' em '+diff(d,x.ex.date)+' dias'})}
+    }
+    day.rev=S.topics.filter(t=>t.due&&(i===0?t.due<=d:t.due===d)).length;
+    day.cards=S.cards.filter(c=>c.due&&(i===0?c.due<=d:c.due===d)).length;
+    out.push(day);
+  }
+  return out;
+}
+function taskHtml(k){return `<div class="item${k.done?'" style="opacity:.55':''}"><div class="row sp"><div><b>${k.done?'✓ ':''}${esc(k.label)}</b><div class="sm mut">${esc(k.sub)}</div></div>${k.kind==='t'&&!k.done?`<span class="row"><button class="mini" data-a="open" data-id="${k.id}">Abrir</button><button class="mini pri" data-a="taskdone" data-id="${k.id}">Feito</button></span>`:''}</div></div>`}
+V.cronograma=()=>{
+  const P=buildPlan(14),ex=exams(),N=['dom','seg','ter','qua','qui','sex','sáb'];
+  return `<div class="row sp"><h2>Cronograma</h2><span class="mut">Próximos 14 dias, montado pelas datas de prova e seus pontos fracos</span></div>
+  <div class="soft row" style="margin:16px 0;gap:18px"><div><label for="pp" style="margin-top:0">Assuntos por dia</label><select id="pp" data-c="perDay" style="width:auto">${[1,2,3,4,5,6].map(n=>`<option${S.plan.perDay===n?' selected':''}>${n}</option>`).join('')}</select></div>
+   <div><label style="margin-top:0">Dias de estudo</label><div class="chips">${N.map((n,i)=>`<button class="mini${S.plan.days.includes(i)?' pri':''}" data-a="dow" data-i="${i}">${n}</button>`).join('')}</div></div></div>
+  <div class="two"><div>${P.map(d=>`<div class="day"><div class="d">${fmt(d.d)}<small>${d.d===td()?'hoje':wd(d.d)}</small></div><div>
+    ${d.exams.map(e=>`<div class="item" style="border-color:var(--red)"><b style="color:var(--red)">${esc(e.title)}</b></div>`).join('')}
+    ${d.off?'<span class="mut">Folga</span>':`<div class="list">${d.tasks.map(taskHtml).join('')||'<span class="mut">Sem assunto novo para encaixar.</span>'}</div>`}
+    ${d.rev||d.cards?`<div class="sm mut" style="margin-top:6px">+ ${d.rev} revisões de assunto e ${d.cards} flashcards</div>`:''}</div></div>`).join('')}</div>
+  <div class="box"><h3>Provas e entregas</h3><div class="list" style="margin-top:12px">${ex.map(e=>`<div class="row sp"><span>${esc(e.title)}</span><b style="white-space:nowrap">${fmt(e.date)} · ${diff(td(),e.date)}d</b></div>`).join('')||'<p class="mut">Nenhuma data futura cadastrada.</p>'}</div>
+  <p class="sm mut" style="margin-top:14px">Como funciona: cada assunto entra uma vez, na ordem de prioridade (fraqueza + proximidade da prova). Nos dois dias antes de cada prova, o plano vira revisão geral daquela prova.</p></div></div>`;
+};
+
+V.progresso=()=>{
+  const rows=[];
+  for(const c of S.ctx){const ms=c.kind==='c'?[...(c.materias||[])]:[''];
+    for(const t of S.topics)for(const l of t.links)if(l.c===c.id&&!ms.includes(l.m))ms.push(l.m);
+    for(const m of ms){const ts=S.topics.filter(t=>t.links.some(l=>l.c===c.id&&l.m===m));let ok=0,n=0,w=0;
+      for(const t of ts){const s=stats(t);ok+=s.ok;n+=s.n;w+=s.w}
+      rows.push({c,m,n:ts.length,st:ts.filter(t=>t.studied).length,acc:n?pct(ok,n):null,qn:n,w:ts.length?Math.round(w/ts.length):0})}}
+  const all=S.topics.length,st=S.topics.filter(t=>t.studied).length,tr=S.qs.flatMap(q=>q.tries),ok=tr.filter(r=>r.ok).length;
+  const mature=S.cards.filter(c=>(c.int||0)>=7).length;
+  const weak=S.topics.map(t=>({t,s:stats(t)})).sort((a,b)=>b.s.w-a.s.w).slice(0,8);
+  const streak=(()=>{let n=0,d=td();if(!S.dl[d])d=addD(d,-1);while(S.dl[d]){n++;d=addD(d,-1)}return n})();
+  return `<h2>Progresso</h2><div class="kpis" style="margin:18px 0">
+   <div class="kpi"><b>${pct(st,all)}%</b>dos assuntos estudados (${st}/${all})</div><div class="kpi"><b>${tr.length?pct(ok,tr.length)+'%':'—'}</b>de acerto em questões</div>
+   <div class="kpi"><b>${mature}</b>flashcards consolidados (intervalo ≥ 7 dias)</div><div class="kpi"><b>${streak}</b>dia${streak===1?'':'s'} seguidos estudando</div></div>
+  <div class="two"><div class="box">${[['c','Concursos','Matéria'],['f','Faculdade','Disciplina']].map(([k,l,h])=>{const rr=rows.filter(r=>r.c.kind===k);return rr.length?`<h3 style="margin-top:6px">${l}</h3><div class="scroll" style="margin-bottom:18px"><table class="stack" style="margin-top:6px"><thead><tr><th>${h}</th><th>Estudado</th><th class="n">Acerto</th><th class="n">Fraqueza</th></tr></thead><tbody>
+   ${rr.map(r=>`<tr><td><b>${esc(r.m||r.c.name)}</b><div class="sm mut">${r.m?esc(r.c.name):esc([r.c.semestre,r.c.prof].filter(Boolean).join(' · '))}</div></td><td><div class="bar"><i style="width:${pct(r.st,r.n)}%"></i></div><span class="sm mut">${r.st}/${r.n}</span></td><td class="n">${r.acc===null?'—':r.acc+'%'}</td><td class="n">${r.n?r.w:'—'}</td></tr>`).join('')}
+   </tbody></table></div>`:''}).join('')||'<p class="mut">Nada cadastrado ainda.</p>'}</div>
+  <div class="box"><h3>Onde focar agora</h3><div class="list" style="margin-top:12px">${weak.map(({t,s})=>`<div class="item click" data-a="open" data-id="${t.id}"><div class="row sp"><b>${esc(t.title)}</b><span class="sm">${s.w}</span></div><div class="bar w" style="margin:6px 0"><i style="width:${s.w}%"></i></div><div class="sm mut">${esc(s.why.join(', ')||'ok')}</div></div>`).join('')||'<p class="mut">Sem assuntos.</p>'}</div></div></div>
+  <div class="soft" style="margin-top:22px"><div class="row sp"><h3>Conta e segurança</h3><div class="row"><button data-a="addpk">Adicionar passkey</button><button class="dang" data-a="logout">Sair</button></div></div>
+   <p class="sm mut">Você entra só com passkey. ${dirty?'<mark>Há alterações ainda não enviadas ao servidor.</mark>':'Tudo sincronizado.'}</p>
+   <div class="list">${UI.pk?UI.pk.map(k=>`<div class="item row sp"><div><b>${esc(k.name)}</b><div class="sm mut">Criada em ${esc(new Date(k.created_at).toLocaleDateString('pt-BR'))}${k.last_used_at?' · último uso '+esc(new Date(k.last_used_at).toLocaleDateString('pt-BR')):''}</div></div>${UI.pk.length>1?`<button class="mini dang" data-a="delpk" data-id="${esc(k.id)}">Remover</button>`:''}</div>`).join(''):'<span class="sm mut">Carregando passkeys…</span>'}</div></div>
+  <div class="soft" style="margin-top:22px"><h3>Backup</h3><p class="sm mut">Seus dados ficam salvos no seu banco (Neon). Para levar para outro lugar, copie o backup; para restaurar, cole abaixo.</p>
+   <div class="row"><button data-a="copybk">Copiar backup</button><button data-a="importbk">Restaurar backup colado</button></div><textarea id="bk" placeholder="Cole aqui o backup (JSON)" style="margin-top:10px;min-height:80px"></textarea></div>`;
+};
+
+V.busca=()=>{
+  const q=UI.search.trim().toLowerCase();
+  if(!q)return `<h2>Busca</h2><p class="mut">Digite algo na barra de pesquisa.</p>`;
+  const words=q.split(/\s+/).filter(Boolean),hit=s=>{s=String(s||'').toLowerCase();return words.every(w=>s.includes(w))};
+  const hl=s=>{let h=esc(s);for(const w of words){const re=new RegExp('('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,'<mark>$1</mark>')}return h};
+  const R=[];
+  for(const t of S.topics){if(hit(t.title))R.push({t,k:'Assunto',x:t.title});for(const n of t.notes)if(hit(n.text+' '+n.src))R.push({t,k:TYPES[n.type],x:n.text})}
+  for(const c of S.cards)if(hit(c.front+' '+c.back))R.push({t:topOf(c.topicId),k:'Flashcard',x:c.front+' → '+c.back});
+  for(const x of S.qs)if(hit(x.stem+' '+x.opts.join(' ')))R.push({t:topOf(x.topicId),k:'Questão',x:x.stem});
+  for(const e of S.errs)if(hit(e.desc+' '+e.learn))R.push({t:topOf(e.topicId),k:'Erro',x:e.desc+(e.learn?' · '+e.learn:'')});
+  return `<h2>Resultados para “${esc(UI.search)}”</h2><p class="mut">${R.length} encontrado${R.length===1?'':'s'}</p><div class="list">${R.filter(r=>r.t).map(r=>`<div class="item click" data-a="open" data-id="${r.t.id}"><div class="row sp"><span class="chip">${esc(r.k)}</span><span class="sm mut">${esc(r.t.title)}</span></div><div style="margin-top:6px;white-space:pre-wrap">${hl(r.x.length>320?r.x.slice(0,320)+'…':r.x)}</div></div>`).join('')}</div>`;
+};
+
+/* ---------- roteamento e render ---------- */
+const ROUTES=['hoje','concursos','faculdade','revisar','questoes','erros','cronograma','progresso','busca'];
+const route=()=>{const h=location.hash.slice(1)==='estudos'?'concursos':location.hash.slice(1);return ROUTES.includes(h)?h:'hoje'};
+function render(){
+  const r=route();
+  for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.getAttribute('href')==='#'+r);
+  if(r==='progresso'&&online&&!UI.pk&&!UI.pkLoading){UI.pkLoading=true;api('/api/auth?a=list').then(x=>{UI.pk=x.passkeys;UI.pkLoading=false;if(route()==='progresso')render()}).catch(()=>{UI.pkLoading=false})}
+  const y=scrollY;$('#app').innerHTML=V[r]();window.scrollTo(0,y);enhance($('#app'));
+}
+const mCache=new Map();let mReady=false;
+function mTheme(){const a=document.documentElement.dataset.theme;return (a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'default'}
+async function enhance(root){
+  if(window.hljs)for(const c of root.querySelectorAll('pre code:not([data-hl])')){c.dataset.hl=1;try{hljs.highlightElement(c)}catch(_){}}
+  if(!window.mermaid)return;
+  if(!mReady){mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:mTheme(),fontFamily:'Inter, sans-serif'});mReady=true}
+  for(const el of root.querySelectorAll('.mmd:not([data-done])')){el.dataset.done=1;const src=el.dataset.src,key=mTheme()+src;
+    try{const mid='mm'+uid();let svg=mCache.get(key);if(!svg){try{svg=(await mermaid.render(mid,src)).svg}finally{document.getElementById('d'+mid)?.remove()}mCache.set(key,svg)}el.innerHTML=svg}
+    catch(e){el.classList.add('err');el.textContent='Erro no diagrama: '+String(e?.message||e).split('\n').slice(0,3).join(' ')}}
+}
+function go(r){if(location.hash==='#'+r)render();else location.hash=r}
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a[href="#concursos"],a[href="#faculdade"]');if(a){UI.topic=null;if('#'+route()===a.getAttribute('href'))render()}});
+addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});
+
+/* ---------- modais ---------- */
+function modal(title,html,onOk,okLabel='Salvar'){
+  $('#modal').innerHTML=`<div class="ov"><form><div class="row sp"><h3>${esc(title)}</h3><button type="button" class="ghost" data-x>Fechar</button></div>${html}<div class="row" style="margin-top:18px"><button class="pri">${okLabel}</button><button type="button" data-x>Cancelar</button></div></form></div>`;
+  const f=$('#modal form');const close=()=>$('#modal').innerHTML='';
+  f.querySelectorAll('[data-x]').forEach(b=>b.onclick=close);
+  $('#modal .ov').onclick=e=>{if(e.target.classList.contains('ov'))close()};
+  f.onsubmit=async e=>{e.preventDefault();const r=await onOk(new FormData(f),f);if(r!==false){close();save();render()}};
+  f.querySelector('input,textarea,select')?.focus();return f;
+}
+const parseEvents=txt=>txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+  let m=l.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*[-–|:]?\s*(.*)$/);if(m)return{id:uid(),date:`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`,title:m[4]||'Prova'};
+  m=l.match(/^(\d{4}-\d{2}-\d{2})\s*[-–|:]?\s*(.*)$/);if(m)return{id:uid(),date:m[1],title:m[2]||'Prova'};return null}).filter(Boolean);
+const showEv=c=>(c.events||[]).map(e=>{const[y,m,d]=e.date.split('-');return `${d}/${m}/${y} - ${e.title}`}).join('\n');
+function ctxForm(c,kind){
+  const k=c?c.kind:kind;
+  modal(c?'Editar':k==='c'?'Novo concurso':'Nova disciplina',k==='c'?`
+    <label for="f1">Concurso / cargo</label><input id="f1" name="name" required value="${esc(c?.name)}" placeholder="Ex.: Analista do Tribunal X">
+    <div class="grid" style="gap:12px"><div><label for="f2">Banca</label><input id="f2" name="banca" value="${esc(c?.banca)}" placeholder="FCC, Cebraspe, FGV, Vunesp…"></div><div><label for="f3">Data da prova</label><input id="f3" type="date" name="date" value="${esc(c?.date)}"></div></div>
+    <label for="f4">Cargo / área</label><input id="f4" name="cargo" value="${esc(c?.cargo)}">
+    <label for="f5">Matérias do edital (uma por linha)</label><textarea id="f5" name="materias">${esc((c?.materias||[]).join('\n'))}</textarea>
+    <label for="f6">Notas do edital</label><textarea id="f6" name="edital" placeholder="Nº de questões, peso, discursiva, pontos de corte…">${esc(c?.edital)}</textarea>`
+  :`<label for="f1">Disciplina</label><input id="f1" name="name" required value="${esc(c?.name)}">
+    <div class="grid" style="gap:12px"><div><label for="f2">Semestre</label><input id="f2" name="semestre" value="${esc(c?.semestre)}" placeholder="Ex.: 2026.2"></div><div><label for="f3">Professor(a)</label><input id="f3" name="prof" value="${esc(c?.prof)}"></div></div>
+    <label for="f4">Provas e trabalhos (um por linha: data - título)</label><textarea id="f4" name="events" placeholder="15/12/2026 - P2&#10;08/12/2026 - Trabalho em grupo">${esc(c?showEv(c):'')}</textarea>`,
+  fd=>{const o=c||{id:uid(),kind:k};o.name=fd.get('name').trim();
+    if(k==='c'){o.banca=fd.get('banca').trim();o.date=fd.get('date');o.cargo=fd.get('cargo').trim();o.edital=fd.get('edital');o.materias=fd.get('materias').split('\n').map(s=>s.trim()).filter(Boolean)}
+    else{o.semestre=fd.get('semestre').trim();o.prof=fd.get('prof').trim();o.events=parseEvents(fd.get('events'))}
+    if(!c){S.ctx.push(o);UI.cf[k]=o.id;UI.topic=null;const r=k==='c'?'concursos':'faculdade';if(route()!==r)location.hash=r}});
+}
+function topicForm(t){
+  if(!S.ctx.length){toast('Cadastre um concurso ou disciplina primeiro.');return}
+  const ak=route()==='faculdade'?'f':'c',cur=UI.cf[ak];const L=t?.links||(ctxOf(cur)?[{c:cur,m:''}]:[]);
+  modal(t?'Editar assunto':'Novo assunto',`<label for="tt">Assunto</label><input id="tt" name="title" required list="tl" value="${esc(t?.title)}" placeholder="Ex.: Licitações · Lei 14.133">
+   <datalist id="tl">${S.topics.map(x=>`<option value="${esc(x.title)}">`).join('')}</datalist>
+   <p class="sm mut">Se o nome já existir, o assunto é conectado em vez de duplicado.</p>
+   <label>Onde este assunto cai</label>${[['c','Concursos'],['f','Faculdade']].map(([kk,kl])=>{const cs=S.ctx.filter(c=>c.kind===kk);return cs.length?`<div class="sm mut" style="margin:12px 0 6px;font-weight:600">${kl}</div><div class="list">${cs.map(c=>{const l=L.find(x=>x.c===c.id);return `<div class="item"><label style="margin:0;display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="c_${c.id}" style="width:20px;height:20px"${l?' checked':''}> ${esc(c.name)}</label>
+     ${c.kind==='c'?`<select name="m_${c.id}" style="margin-top:8px" aria-label="Matéria em ${esc(c.name)}"><option value="">Matéria…</option>${(c.materias||[]).map(m=>`<option${l&&l.m===m?' selected':''}>${esc(m)}</option>`).join('')}</select>`:''}</div>`}).join('')}</div>`:''}).join('')}`,
+  fd=>{const title=fd.get('title').trim();const links=S.ctx.filter(c=>fd.get('c_'+c.id)).map(c=>({c:c.id,m:fd.get('m_'+c.id)||''}));
+    if(!links.length){toast('Marque pelo menos um concurso ou disciplina.');return false}
+    if(t){t.title=title;t.links=links;return}
+    const ex=S.topics.find(x=>x.title.toLowerCase()===title.toLowerCase());
+    if(ex){for(const l of links)if(!ex.links.some(y=>y.c===l.c))ex.links.push(l);UI.topic=ex.id;toast('Assunto já existia: conectado aos novos locais.');}
+    else{const n={id:uid(),title,links,notes:[],studied:null,stage:0,due:null,mapa:''};S.topics.push(n);UI.topic=n.id;UI.ttab='notas'}
+    const ar=areaOf(topOf(UI.topic));if(route()!==ar)location.hash=ar});
+}
+function noteForm(t,n){
+  let imgs=(n?.imgs||[]).slice();const removed=[];let busy=0;
+  const f=modal(n?'Editar anotação':'Nova anotação',`<label for="nt">Tipo</label><select id="nt" name="type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}"${n?.type===k?' selected':''}>${l}</option>`).join('')}</select>
+   <div id="nlw"><label for="nl">Linguagem</label><select id="nl" name="lang">${LANGS.map(([v,l])=>`<option value="${v}"${(n?.lang||'javascript')===v?' selected':''}>${l}</option>`).join('')}</select></div>
+   <div id="ntpl"><label>Começar de um modelo</label><div class="chips">${Object.keys(MMD_TPL).map(k=>`<button type="button" class="mini" data-tpl="${esc(k)}">${esc(k)}</button>`).join('')}</div></div>
+   <label for="nx" id="nxl">Conteúdo</label><textarea id="nx" name="text" style="min-height:180px" spellcheck="true">${esc(n?.text)}</textarea>
+   <p class="sm mut" id="nhelp"></p>
+   <div id="nprev"></div>
+   <label>Imagens</label><div class="drop" id="ndrop">Arraste imagens aqui, cole com Ctrl+V ou <button type="button" class="mini" id="npick">escolha arquivos</button><input type="file" id="nfile" accept="image/*" multiple hidden></div>
+   <div class="thumbs" id="nthumbs"></div>
+   <label for="ns">Fonte (opcional)</label><input id="ns" name="src" value="${esc(n?.src)}" placeholder="Ex.: Sommerville cap. 5 · Aula 4 · CF/88, art. 37">`,
+  fd=>{if(busy){toast('Espere as imagens terminarem de enviar.');return false}
+    const text=fd.get('text').replace(/\s+$/,'');if(!text.trim()&&!imgs.length){toast('Escreva algo ou adicione uma imagem.');return false}
+    const o=n||{id:uid(),at:td()};o.type=fd.get('type');o.text=o.type==='codigo'||o.type==='diagrama'?text:text.trim();o.lang=o.type==='codigo'?fd.get('lang'):undefined;o.src=fd.get('src').trim();o.imgs=imgs;if(!n)t.notes.push(o);
+    for(const r of removed)if(assets&&r.id)assets.delete(r.id).catch(()=>{})});
+  const sel=f.querySelector('#nt'),ta=f.querySelector('#nx'),prev=f.querySelector('#nprev');let pT;
+  const sync=()=>{const ty=sel.value;f.querySelector('#nlw').hidden=ty!=='codigo';f.querySelector('#ntpl').hidden=ty!=='diagrama';
+    ta.classList.toggle('mono',ty==='codigo'||ty==='diagrama');ta.spellcheck=!(ty==='codigo'||ty==='diagrama');
+    f.querySelector('#nxl').textContent=ty==='codigo'?'Código':ty==='diagrama'?'Diagrama em texto (Mermaid)':'Conteúdo';
+    f.querySelector('#nhelp').innerHTML=ty==='codigo'?'Cole o código. Tab funciona dentro da caixa.':ty==='diagrama'?'Escolha um modelo e adapte. A pré-visualização aparece abaixo.':'Dica: ``` em uma linha, o código, e ``` de novo para um bloco de código (```python, ```sql…). Use `crase` para código no meio do texto e ```mermaid para diagramas.';
+    clearTimeout(pT);pT=setTimeout(()=>{prev.innerHTML=ty==='diagrama'&&ta.value.trim()?mmdBlock(ta.value):'';enhance(prev)},350)};
+  sel.onchange=sync;ta.oninput=()=>{if(sel.value==='diagrama')sync()};
+  ta.onkeydown=e=>{if(e.key==='Tab'&&(sel.value==='codigo'||sel.value==='diagrama')){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end')}};
+  f.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{ta.value=MMD_TPL[b.dataset.tpl];sync()});
+  const thumbs=()=>{f.querySelector('#nthumbs').innerHTML=imgs.map((i,k)=>`<div><img src="${esc(imgSrc(i))}" alt=""><button type="button" data-rm="${k}" aria-label="Remover imagem">✕</button></div>`).join('')+(busy?`<span class="sm mut">Enviando ${busy}…</span>`:'');
+    f.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{removed.push(...imgs.splice(+b.dataset.rm,1));thumbs()})};
+  const add=async files=>{for(const file of files){if(!file.type.startsWith('image/'))continue;busy++;thumbs();
+      try{imgs.push(await storeImage(file))}catch(e){toast('Não consegui guardar a imagem: '+(e?.message||'erro'))}busy--;thumbs()}};
+  const drop=f.querySelector('#ndrop'),fi=f.querySelector('#nfile');
+  f.querySelector('#npick').onclick=()=>fi.click();fi.onchange=()=>{add([...fi.files]);fi.value=''};
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');add([...e.dataTransfer.files])};
+  f.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(fs.length){e.preventDefault();add(fs)}});
+  sync();thumbs();
+}
+function shrink(file,max=1400){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};im.onerror=()=>no(new Error('imagem inválida'));im.src=u})}
+async function storeImage(file){
+  if(assets){const r=await assets.upload(file);return {id:r.id,url:r.url||('/_blob/'+r.id),name:file.name}}
+  return {url:await shrink(file),name:file.name};
+}
+function cardForm(t,c){
+  modal(c?'Editar flashcard':'Novo flashcard',`<label for="cf">Frente (pergunta)</label><textarea id="cf" name="front" required>${esc(c?.front)}</textarea><label for="cb">Verso (resposta)</label><textarea id="cb" name="back" required>${esc(c?.back)}</textarea>`,
+  fd=>{const o=c||{id:uid(),topicId:t.id,ef:2.5,int:0,reps:0,lapses:0,due:td()};o.front=fd.get('front').trim();o.back=fd.get('back').trim();if(!c)S.cards.push(o)});
+}
+function qForm(t,q){
+  const ce=q?q.opts.length===2:false,L='ABCDE';
+  modal(q?'Editar questão':'Nova questão',`<div class="grid" style="gap:12px"><div><label for="qs">Estilo (banca ou professor)</label><input id="qs" name="style" value="${esc(q?.style||defStyle(t))}"></div>
+   <div><label for="qt">Formato</label><select id="qt" name="fmt"><option value="me">Múltipla escolha</option><option value="ce"${ce?' selected':''}>Certo ou errado</option></select></div></div>
+   <label for="qe">Enunciado</label><textarea id="qe" name="stem" required>${esc(q?.stem)}</textarea>
+   <label for="qo">Alternativas (uma por linha; ignorado em certo/errado)</label><textarea id="qo" name="opts">${esc(q&&!ce?q.opts.join('\n'):'')}</textarea>
+   <label for="qa">Gabarito (letra, ou C / E)</label><input id="qa" name="ans" required value="${q?(ce?'CE'[q.ans]:L[q.ans]):''}" maxlength="1">
+   <label for="qx">Comentário</label><textarea id="qx" name="expl" style="min-height:70px">${esc(q?.expl)}</textarea>`,
+  fd=>{const isCE=fd.get('fmt')==='ce';const opts=isCE?['Certo','Errado']:fd.get('opts').split('\n').map(s=>s.trim()).filter(Boolean);
+    const a=fd.get('ans').trim().toUpperCase();const ans=isCE?(a==='C'?0:1):L.indexOf(a);
+    if(!isCE&&(opts.length<2||ans<0||ans>=opts.length)){toast('Confira as alternativas e o gabarito.');return false}
+    const o=q||{id:uid(),topicId:t.id,tries:[]};Object.assign(o,{style:fd.get('style').trim(),stem:fd.get('stem').trim(),opts,ans,expl:fd.get('expl').trim()});if(!q)S.qs.push(o)});
+}
+function errForm(tid){
+  modal('Registrar erro',`<label for="et">Assunto</label><select id="et" name="topic">${S.topics.map(t=>`<option value="${t.id}"${t.id===tid?' selected':''}>${esc(t.title)}</option>`).join('')}</select>
+   <label for="ed">Questão / o que aconteceu</label><textarea id="ed" name="desc" required placeholder="Cole o trecho da questão ou descreva o erro"></textarea>
+   <label for="em2">Motivo do erro</label><select id="em2" name="motivo">${MOTIVOS.map(m=>`<option>${m}</option>`).join('')}</select>
+   <label for="el2">O que levar disso</label><input id="el2" name="learn">`,
+  fd=>{S.errs.push({id:uid(),topicId:fd.get('topic'),desc:fd.get('desc').trim(),motivo:fd.get('motivo'),learn:fd.get('learn').trim(),at:td(),done:false})});
+}
+function defStyle(t){for(const l of t.links){const c=ctxOf(l.c);if(c)return c.kind==='c'?(c.banca||''):(c.prof||'Professor da disciplina')}return ''}
+
+/* ---------- IA ---------- */
+const notesText=t=>t.notes.map(n=>`[${TYPES[n.type]}${n.lang?' '+n.lang:''}] ${n.text}${n.src?' (fonte: '+n.src+')':''}`).join('\n').slice(0,7000);
+async function askJSON(prompt){
+  try{return await ai.json(prompt)}catch(e){if(e&&e.code==='not_granted'){ai=null;render()}throw e}
+}
+function aiBusy(b,label){b.disabled=true;const o=b.textContent;b.textContent=label;return()=>{b.disabled=false;b.textContent=o}}
+async function aiCards(t,b){
+  if(!t.notes.length)return toast('Escreva algumas anotações primeiro.');
+  const done=aiBusy(b,'Gerando…');
+  try{const r=await askJSON(`Você cria flashcards para estudo de concursos públicos e faculdade no Brasil. Assunto: "${t.title}".\nAnotações do estudante:\n${notesText(t)}\n\nCrie de 5 a 8 flashcards objetivos, um fato por cartão, fiéis às anotações (não invente número de artigo ou lei que não esteja nelas). Responda só JSON: [{"front":"pergunta","back":"resposta curta"}]`);
+    const arr=(Array.isArray(r)?r:r?.cards||[]).filter(x=>x&&x.front&&x.back);
+    for(const x of arr)S.cards.push({id:uid(),topicId:t.id,front:String(x.front),back:String(x.back),ef:2.5,int:0,reps:0,lapses:0,due:td()});
+    save();toast(`${arr.length} flashcards criados.`);render()}catch(e){toast('Não deu para gerar agora: '+(e?.message||'erro'))}finally{done()}
+}
+function aiQsForm(t){
+  modal('Gerar questões com IA',`<label for="gs">Estilo da banca ou do professor</label><input id="gs" name="style" value="${esc(defStyle(t))}">
+   <label for="gf">Formato</label><select id="gf" name="fmt"><option value="me">Múltipla escolha (A a E)</option><option value="ce">Certo ou errado</option></select>
+   <label for="gn">Quantidade</label><select id="gn" name="n"><option>3</option><option selected>5</option><option>8</option></select>
+   <label for="gx">Observações do estilo (opcional)</label><input id="gx" name="obs" placeholder="Ex.: professor cobra letra de lei e jurisprudência do STF">`,
+  async(fd,f)=>{if(!t.notes.length){toast('Escreva algumas anotações primeiro.');return false}
+    const b=f.querySelector('button.pri'),done=aiBusy(b,'Gerando…');const ce=fd.get('fmt')==='ce',style=fd.get('style').trim();
+    try{const r=await askJSON(`Você elabora questões de revisão no estilo de ${style||'uma banca de concurso brasileira'}${fd.get('obs')?' ('+fd.get('obs')+')':''}. Assunto: "${t.title}".\nBase (anotações do estudante):\n${notesText(t)}\n\nCrie ${fd.get('n')} questões ${ce?'no formato Certo/Errado, com afirmações assertivas típicas da Cebraspe, misturando certas e erradas':'de múltipla escolha com 5 alternativas plausíveis e só uma correta'}. Imite o jeito de cobrar desse estilo (pegadinhas, troca de termos, letra da lei). Baseie-se nas anotações; não invente dispositivos. Responda só JSON: [{"stem":"enunciado","opts":${ce?'["Certo","Errado"]':'["A","B","C","D","E"]'},"ans":índice_da_correta_a_partir_de_0,"expl":"comentário curto do gabarito"}]`);
+      const arr=(Array.isArray(r)?r:r?.questions||[]).filter(x=>x&&x.stem&&Array.isArray(x.opts)&&Number.isInteger(x.ans)&&x.ans<x.opts.length);
+      for(const x of arr)S.qs.push({id:uid(),topicId:t.id,style,stem:String(x.stem),opts:ce?['Certo','Errado']:x.opts.map(String),ans:x.ans,expl:String(x.expl||''),tries:[]});
+      toast(`${arr.length} questões criadas.`)}catch(e){toast('Não deu para gerar agora: '+(e?.message||'erro'));done();return false}
+  },'Gerar');
+}
+async function aiMap(t,b){
+  const done=aiBusy(b,'Gerando…');
+  try{const r=await askJSON(`Monte um mapa mental de estudo sobre "${t.title}" com base nestas anotações:\n${notesText(t)||'(sem anotações; use o conhecimento geral do tema, de forma conservadora)'}\n\nNo máximo 6 ramos principais, cada um com até 4 sub-itens curtos (máx. 6 palavras). Responda só JSON: {"ramos":[{"nome":"...","itens":["..."]}]}`);
+    t.mapa=(r?.ramos||[]).map(x=>String(x.nome)+'\n'+(x.itens||[]).map(i=>'  '+String(i)).join('\n')).join('\n');save();render()}catch(e){toast('Não deu para gerar agora: '+(e?.message||'erro'))}finally{done()}
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{
+  const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+  const el=e.target.closest('[data-a]');if(!el||el.closest('#modal'))return;
+  const a=el.dataset.a,id=el.dataset.id,t=UI.topic&&topOf(UI.topic);
+  const del=(arr,id)=>arr.splice(arr.findIndex(x=>x.id===id),1);
+  switch(a){
+    case 'addpk':return addPasskey();
+    case 'logout':return logout();
+    case 'delpk':return modal('Remover passkey?','<p>Você não vai mais conseguir entrar com ela.</p>',async()=>{try{await api('/api/auth?a=delete',{body:{id}});UI.pk=null;toast('Passkey removida.')}catch(e){toast(e.message);return false}},'Remover');
+    case 'cleardemo':S=blank();UI.topic=null;UI.cf={c:'all',f:'all'};break;
+    case 'ctxf':UI.cf[route()==='faculdade'?'f':'c']=id;UI.topic=null;window.scrollTo(0,0);break;
+    case 'newctx':return ctxForm(null,el.dataset.k);
+    case 'editctx':return ctxForm(ctxOf(id));
+    case 'delctx':{const c=ctxOf(id);return modal('Excluir '+c.name+'?',`<p>Os assuntos continuam existindo nos outros concursos e disciplinas. Assuntos que só estavam aqui também serão excluídos.</p>`,()=>{
+      for(const x of S.topics)x.links=x.links.filter(l=>l.c!==id);const gone=S.topics.filter(x=>!x.links.length).map(x=>x.id);
+      S.topics=S.topics.filter(x=>x.links.length);S.cards=S.cards.filter(c=>!gone.includes(c.topicId));S.qs=S.qs.filter(q=>!gone.includes(q.topicId));S.errs=S.errs.filter(r=>!gone.includes(r.topicId));
+      del(S.ctx,id);UI.cf={c:'all',f:'all'}},'Excluir')}
+    case 'newtopic':return topicForm();
+    case 'edittopic':return topicForm(t);
+    case 'deltopic':return modal('Excluir assunto?',`<p>Apaga anotações, flashcards, questões e erros de “${esc(t.title)}”.</p>`,()=>{S.cards=S.cards.filter(c=>c.topicId!==t.id);S.qs=S.qs.filter(q=>q.topicId!==t.id);S.errs=S.errs.filter(r=>r.topicId!==t.id);del(S.topics,t.id);UI.topic=null},'Excluir');
+    case 'open':{UI.topic=id;UI.ttab='notas';const r=route(),ar=(r==='concursos'||r==='faculdade')?r:areaOf(topOf(id));if(r!==ar){location.hash=ar;return}window.scrollTo(0,0);break}
+    case 'back':UI.topic=null;break;
+    case 'ttab':UI.ttab=id;break;
+    case 'studied':markStudied(t);toast('Revisão marcada para amanhã.');break;
+    case 'rev':{const x=id?topOf(id):t;reviewTopic(x,+el.dataset.g);toast('Próxima revisão em '+fmt(x.due));break}
+    case 'newnote':return noteForm(t);
+    case 'editnote':return noteForm(t,t.notes.find(n=>n.id===id));
+    case 'delnote':{const nn=t.notes.find(x=>x.id===id);if(assets)for(const i of nn?.imgs||[])if(i.id)assets.delete(i.id).catch(()=>{});del(t.notes,id);break}
+    case 'zoom':{const lb=document.createElement('div');lb.className='lb';lb.innerHTML=`<img src="${esc(el.getAttribute('src'))}" alt="">`;lb.onclick=()=>lb.remove();document.body.append(lb);return}
+    case 'copycode':{const c=el.closest('.code').querySelector('code').textContent;try{await navigator.clipboard.writeText(c);toast('Código copiado.')}catch(_){toast('Seu navegador bloqueou a cópia.')}return}
+    case 'newcard':return cardForm(t);
+    case 'editcard':return cardForm(t,S.cards.find(c=>c.id===id));
+    case 'delcard':del(S.cards,id);break;
+    case 'newq':return qForm(t);
+    case 'editq':return qForm(t,S.qs.find(q=>q.id===id));
+    case 'delq':del(S.qs,id);break;
+    case 'practopic':UI.qf='t:'+t.id;UI.qOnly='todas';UI.qCur=null;location.hash='questoes';return;
+    case 'savemap':t.mapa=$('#mapt').value;toast('Mapa salvo.');break;
+    case 'automap':t.mapa='';break;
+    case 'aicards':return aiCards(t,el);
+    case 'aiqs':return aiQsForm(t);
+    case 'aimap':return aiMap(t,el);
+    case 'newerr':return errForm(t?.id);
+    case 'errdone':{const r=S.errs.find(x=>x.id===id);r.done=!r.done;break}
+    case 'delerr':del(S.errs,id);break;
+    case 'flip':UI.flip=!UI.flip;render();return;
+    case 'grade':{const c=S.cards.find(x=>x.id===UI.card);gradeCard(c,+el.dataset.g);logDone(c.topicId);UI.card=null;UI.flip=false;break}
+    case 'answer':{const q=S.qs.find(x=>x.id===UI.qCur),i=+el.dataset.i;UI.qAns=i;q.tries.push({at:td(),ok:i===q.ans});logDone(q.topicId);break}
+    case 'nextq':UI.qCur=null;UI.qAns=null;break;
+    case 'taskdone':{const x=topOf(id);if(!x.studied)markStudied(x);else reviewTopic(x,2);break}
+    case 'dow':{const i=+el.dataset.i,d=S.plan.days;d.includes(i)?d.splice(d.indexOf(i),1):d.push(i);break}
+    case 'copybk':try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Backup copiado.')}catch(_){$('#bk').value=JSON.stringify(S);toast('Copie o texto da caixa abaixo.')}return;
+    case 'importbk':try{const o=JSON.parse($('#bk').value);if(!o||!Array.isArray(o.topics))throw 0;S=Object.assign(blank(),o);toast('Backup restaurado.')}catch(_){return toast('Esse texto não é um backup válido.')}break;
+    default:return;
+  }
+  if(S.demo&&!['ctxf','open','back','ttab','flip','nextq','cleardemo'].includes(a))S.demo=false;
+  save();render();
+});
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.classList?.contains('fc')){e.preventDefault();UI.flip=!UI.flip;render()}
+  if(e.key==='Enter'&&e.target.classList?.contains('fc')){UI.flip=!UI.flip;render()}});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(!c)return;const v=e.target.value;
+  if(c==='perDay'){S.plan.perDay=+v;save()}else{UI[c]=v;if(c==='qf'||c==='qOnly')UI.qCur=null}render()});
+document.addEventListener('submit',e=>{if(e.target.id!=='errf')return;e.preventDefault();const fd=new FormData(e.target),q=S.qs.find(x=>x.id===UI.qCur);
+  S.errs.push({id:uid(),topicId:q.topicId,desc:q.stem.slice(0,400),motivo:fd.get('motivo'),learn:fd.get('learn').trim(),at:td(),done:false});save();toast('Salvo no caderno de erros.');UI.qCur=null;UI.qAns=null;render()});
+let qT;$('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{UI.search=e.target.value;if(UI.search.trim())go('busca');else if(route()==='busca')go('hoje');else render()},200)});
+
+window.__enh=()=>{enhance(document.getElementById('app'))};
+boot();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" onload="window.__enh&&window.__enh()"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" onload="window.__enh&&window.__enh()"></script>
+</body>
+</html>
