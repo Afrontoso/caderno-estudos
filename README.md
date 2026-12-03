@@ -21,7 +21,7 @@ As tabelas são criadas sozinhas na primeira chamada.
 ## Colocar no ar
 
 1. **Neon**: crie um projeto e copie a connection string *pooled*.
-2. **Vercel**: *Add New > Project*, importe este repositório e em **Root Directory** escolha `projetos/caderno-estudos`. Framework: *Other*. Sem build command.
+2. **Vercel**: *Add New > Project* e importe este repositório. Deixe o **Root Directory** vazio (o projeto fica na raiz). Framework: *Other*. Sem build command.
 3. Em **Settings > Environment Variables**, cadastre:
 
    | Variável | Valor |
